@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #eceff5;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f6f8fc;
+  --bg-surface-3: #eaeef5;
+  --bg-topbar: #0d1320;
+  --bg-topbar-hover: #1b2233;
+  --glass: 255 255 255;
+  --border: #dce2ec;
+  --border-strong: #aeb8c8;
+  --divider: #e8ecf3;
+  --text: #0c1320;
+  --text-secondary: #3a4658;
+  --text-muted: #66728a;
+  --text-disabled: #a3adbd;
+  --text-link: #1668d6;
+  --primary: #f97316;
+  --primary-hover: #e25e08;
+  --primary-text: #ffffff;
+  --accent: #0e9aa8;
+  --accent-soft: 14 154 168;
+  --success: #0a8a3f;
+  --warning: #9a6b00;
+  --error: #d32f2f;
+  --info: #1668d6;
+  --focus: #1668d6;
+
+  --aurora-1: 249 115 22;
+  --aurora-2: 14 154 168;
+  --aurora-alpha: 0.1;
+}
+
+.dark {
+  --bg-app: #070a12;
+  --bg-surface: #10151f;
+  --bg-surface-2: #151b27;
+  --bg-surface-3: #1d2533;
+  --bg-topbar: #0a0e18;
+  --bg-topbar-hover: #1a2233;
+  --glass: 16 21 31;
+  --border: #222b3a;
+  --border-strong: #36435a;
+  --divider: #1a2230;
+  --text: #e9edf6;
+  --text-secondary: #aab4c6;
+  --text-muted: #6c7689;
+  --text-disabled: #49526380;
+  --text-link: #61b3ff;
+  --primary: #ffa630;
+  --primary-hover: #ff8c1a;
+  --primary-text: #1a1206;
+  --accent: #2fd9e0;
+  --accent-soft: 47 217 224;
+  --success: #2dd4a0;
+  --warning: #f5c451;
+  --error: #ff6f6f;
+  --info: #61b3ff;
+  --focus: #2fd9e0;
+
+  --aurora-1: 255 166 48;
+  --aurora-2: 47 217 224;
+  --aurora-alpha: 0.16;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family:
+      "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui,
+      sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg-app);
+    background-image:
+      radial-gradient(
+        60rem 40rem at 12% -8%,
+        rgb(var(--aurora-1) / var(--aurora-alpha)),
+        transparent 60%
+      ),
+      radial-gradient(
+        55rem 38rem at 105% 0%,
+        rgb(var(--aurora-2) / var(--aurora-alpha)),
+        transparent 55%
+      ),
+      radial-gradient(
+        50rem 50rem at 50% 120%,
+        rgb(var(--aurora-2) / calc(var(--aurora-alpha) * 0.6)),
+        transparent 60%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-soft) / 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgb(var(--glass) / 0.72);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+  .glass-strong {
+    background-color: rgb(var(--glass) / 0.85);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  .text-duotone {
+    background-image: linear-gradient(
+      100deg,
+      var(--primary),
+      var(--accent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}

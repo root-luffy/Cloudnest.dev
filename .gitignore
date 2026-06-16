@@ -76,3 +76,21 @@ gen/
 
 # setuptools_scm version.py
 */*/version.py
+
+# --- CloudNest Console (apps/console-frontend + apps/console-bff) ---
+apps/**/node_modules/
+apps/**/dist/
+apps/**/build/
+apps/**/.vite/
+**/.vite/
+apps/**/vite.config.*.timestamp-*
+apps/**/.env
+apps/**/.env.local
+apps/**/.env.*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+# The upstream rule `**/lib/**` (above) would swallow the apps' src/lib folders.
+# Re-include them so the console source is tracked.
+!apps/**/src/lib/
+!apps/**/src/lib/**

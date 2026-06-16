@@ -1,0 +1,96 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Database,
+  HardDrive,
+  Server,
+  Cpu,
+  Network,
+  MessageSquare,
+  BarChart3,
+  ShieldCheck,
+  Settings2,
+  Boxes,
+  Globe,
+  Mail,
+  KeyRound,
+  Lock,
+  FileText,
+  Bell,
+  GitBranch,
+  Clock,
+  Layers,
+  Workflow,
+  Activity,
+  Search,
+  Send,
+  Waves,
+  ScrollText,
+  Cloud,
+  Tag,
+  LifeBuoy,
+  ClipboardList,
+  Award,
+  Route,
+  Webhook,
+  Mic,
+  Warehouse,
+} from "lucide-react";
+import type { Category } from "@/registry/types";
+
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  s3: HardDrive,
+  dynamodb: Database,
+  dynamodbstreams: Waves,
+  sqs: MessageSquare,
+  sns: Bell,
+  lambda: Cpu,
+  ec2: Server,
+  kinesis: Waves,
+  firehose: Send,
+  redshift: Warehouse,
+  opensearch: Search,
+  es: Search,
+  transcribe: Mic,
+  route53: Globe,
+  route53resolver: Route,
+  apigateway: Webhook,
+  acm: Award,
+  iam: ShieldCheck,
+  kms: KeyRound,
+  secretsmanager: Lock,
+  sts: KeyRound,
+  s3control: HardDrive,
+  logs: ScrollText,
+  cloudwatch: Activity,
+  ssm: Settings2,
+  cloudformation: Layers,
+  events: GitBranch,
+  scheduler: Clock,
+  stepfunctions: Workflow,
+  swf: Workflow,
+  config: ClipboardList,
+  "resource-groups": Boxes,
+  resourcegroupstaggingapi: Tag,
+  support: LifeBuoy,
+  ses: Mail,
+};
+
+const CATEGORY_ICONS: Record<Category, LucideIcon> = {
+  Compute: Cpu,
+  Storage: HardDrive,
+  Database: Database,
+  Networking: Network,
+  Messaging: MessageSquare,
+  Analytics: BarChart3,
+  Security: ShieldCheck,
+  Management: Settings2,
+  Other: Boxes,
+};
+
+export function serviceIcon(serviceId: string): LucideIcon {
+  return SERVICE_ICONS[serviceId] ?? FileText;
+}
+
+export function categoryIcon(category: Category): LucideIcon {
+  return CATEGORY_ICONS[category] ?? Cloud;
+}

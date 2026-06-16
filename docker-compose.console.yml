@@ -1,0 +1,76 @@
+# CloudNest Console — dev override that adds the web UI (frontend + BFF) on top
+# of the upstream LocalStack service WITHOUT editing docker-compose.yml.
+#
+# Run all three together:
+#   docker compose -f docker-compose.yml -f docker-compose.console.yml up
+#
+# Or set COMPOSE_FILE in .env (see .env.example) and just run:
+#   docker compose up
+#
+#   LocalStack  -> http://localhost:4566
+#   Console UI  -> http://localhost:5173   (this is the one you open)
+#   BFF (API)   -> http://localhost:4000
+
+services:
+  # Deep-merged into the base localstack service: we only ADD here.
+  localstack:
+    # Make readiness deterministic so the BFF waits for LocalStack to be up.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4566/_localstack/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - cloudnest
+
+  console-bff:
+    container_name: cloudnest-bff
+    build:
+      context: ./apps/console-bff
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      # In-container DNS: reach LocalStack by its compose service name.
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - AWS_REGION=us-east-1
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./apps/console-bff:/app
+      - /app/node_modules
+    depends_on:
+      localstack:
+        condition: service_healthy
+    networks:
+      - cloudnest
+
+  console-frontend:
+    container_name: cloudnest-frontend
+    build:
+      context: ./apps/console-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      - NODE_ENV=development
+      # The Vite dev server (inside this container) proxies /api -> the BFF
+      # over the compose network, so the browser stays same-origin (no CORS).
+      - BFF_URL=http://console-bff:4000
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./apps/console-frontend:/app
+      - /app/node_modules
+    depends_on:
+      - console-bff
+    networks:
+      - cloudnest
+
+networks:
+  cloudnest:
+    driver: bridge
