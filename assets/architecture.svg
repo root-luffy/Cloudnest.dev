@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Architecture: AWS clients call the gateway on port 4566, a handler chain parses and routes each request to a service provider, providers keep state in per-account, per-region stores that can persist to a volume">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5eead4"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/>
+    </marker>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#134e4a"/>
+      <stop offset="1" stop-color="#0f2f3a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" rx="24" fill="#0b1224"/>
+
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+    <text x="40" y="52" font-size="26" font-weight="700" fill="#f8fafc">How a request flows</text>
+    <text x="40" y="80" font-size="16" fill="#94a3b8">Every AWS API call lands on one port, gets parsed like real AWS would, and is answered by a local provider.</text>
+
+    <!-- clients -->
+    <text x="40" y="128" font-size="13" font-weight="700" letter-spacing="1.5" fill="#64748b">YOUR TOOLS</text>
+    <g font-size="16" font-weight="600" fill="#e2e8f0">
+      <rect x="40" y="142" width="190" height="50" rx="12" fill="#111c33" stroke="#334155"/>
+      <text x="135" y="173" text-anchor="middle">AWS CLI</text>
+      <rect x="40" y="204" width="190" height="50" rx="12" fill="#111c33" stroke="#334155"/>
+      <text x="135" y="235" text-anchor="middle">AWS SDKs (boto3, ...)</text>
+      <rect x="40" y="266" width="190" height="50" rx="12" fill="#111c33" stroke="#334155"/>
+      <text x="135" y="297" text-anchor="middle">Terraform / CDK</text>
+      <rect x="40" y="328" width="190" height="50" rx="12" fill="#111c33" stroke="#334155"/>
+      <text x="135" y="359" text-anchor="middle">Your app &amp; tests</text>
+    </g>
+    <rect x="40" y="398" width="190" height="62" rx="12" fill="none" stroke="#a78bfa" stroke-dasharray="6 5"/>
+    <text x="135" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#ddd6fe">CloudNest Console</text>
+    <text x="135" y="446" text-anchor="middle" font-size="13" fill="#a78bfa">in progress: feat/console</text>
+
+    <!-- client arrows -->
+    <g stroke="#5eead4" stroke-width="2" fill="none">
+      <path d="M230 167 C252 167 256 270 272 270"/>
+      <path d="M230 229 C250 229 256 270 272 270"/>
+      <path d="M230 291 C250 291 256 270 272 270"/>
+      <path d="M230 353 C252 353 256 270 272 270"/>
+      <path d="M270 270 H286" marker-end="url(#arr)"/>
+      <path d="M230 429 C256 429 258 272 272 272" stroke="#a78bfa" stroke-dasharray="5 5"/>
+    </g>
+
+    <!-- runtime container -->
+    <rect x="262" y="110" width="908" height="410" rx="20" fill="#0e1a30" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <text x="286" y="138" font-size="13" font-weight="700" letter-spacing="1.5" fill="#5eead4">CLOUDNEST RUNTIME</text>
+    <text x="462" y="138" font-size="13" fill="#64748b">Docker container, or host mode via make start</text>
+
+    <!-- gateway -->
+    <rect x="290" y="160" width="150" height="230" rx="16" fill="url(#gw)" stroke="#2dd4bf"/>
+    <text x="365" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#f0fdfa">Gateway</text>
+    <text x="365" y="236" text-anchor="middle" font-size="22" font-weight="700" fill="#5eead4" font-family="Cascadia Code, Consolas, Menlo, monospace">:4566</text>
+    <text x="365" y="276" text-anchor="middle" font-size="13" fill="#99f6e4">one HTTP endpoint</text>
+    <text x="365" y="296" text-anchor="middle" font-size="13" fill="#99f6e4">for all services</text>
+    <text x="365" y="352" text-anchor="middle" font-size="12" fill="#5eead4" font-family="Cascadia Code, Consolas, Menlo, monospace">/_localstack/health</text>
+
+    <!-- handler chain -->
+    <text x="480" y="168" font-size="13" font-weight="700" letter-spacing="1.5" fill="#64748b">HANDLER CHAIN</text>
+    <g font-size="15" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+      <rect x="480" y="182" width="210" height="44" rx="22" fill="#132640" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <text x="585" y="209">detect service</text>
+      <rect x="480" y="244" width="210" height="44" rx="22" fill="#132640" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <text x="585" y="271">auth, region, account</text>
+      <rect x="480" y="306" width="210" height="44" rx="22" fill="#132640" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <text x="585" y="333">parse AWS protocol</text>
+      <rect x="480" y="368" width="210" height="44" rx="22" fill="#132640" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <text x="585" y="395">route to provider</text>
+    </g>
+    <g stroke="#38bdf8" stroke-width="2" fill="none">
+      <path d="M585 226 V240" marker-end="url(#arr)"/>
+      <path d="M585 288 V302" marker-end="url(#arr)"/>
+      <path d="M585 350 V364" marker-end="url(#arr)"/>
+    </g>
+    <path d="M440 204 H474" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+    <!-- providers -->
+    <rect x="730" y="160" width="232" height="252" rx="16" fill="#111c33" stroke="#334155"/>
+    <text x="846" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#f8fafc">Service providers</text>
+    <text x="846" y="210" text-anchor="middle" font-size="12" fill="#94a3b8">35 AWS APIs, loaded on first use</text>
+    <g font-size="13" font-weight="700" text-anchor="middle" fill="#0b1224">
+      <rect x="748" y="224" width="62" height="28" rx="8" fill="#60a5fa"/><text x="779" y="243">S3</text>
+      <rect x="816" y="224" width="62" height="28" rx="8" fill="#c084fc"/><text x="847" y="243">SQS</text>
+      <rect x="884" y="224" width="62" height="28" rx="8" fill="#c084fc"/><text x="915" y="243">SNS</text>
+      <rect x="748" y="260" width="96" height="28" rx="8" fill="#2dd4bf"/><text x="796" y="279">Lambda</text>
+      <rect x="850" y="260" width="96" height="28" rx="8" fill="#fbbf24"/><text x="898" y="279">DynamoDB</text>
+      <rect x="748" y="296" width="62" height="28" rx="8" fill="#f87171"/><text x="779" y="315">IAM</text>
+      <rect x="816" y="296" width="62" height="28" rx="8" fill="#f87171"/><text x="847" y="315">KMS</text>
+      <rect x="884" y="296" width="62" height="28" rx="8" fill="#94a3b8"/><text x="915" y="315">CFN</text>
+      <rect x="748" y="332" width="198" height="28" rx="8" fill="#1e293b" stroke="#475569"/><text x="847" y="351" fill="#cbd5e1" font-weight="600">+ 27 more</text>
+    </g>
+    <rect x="748" y="370" width="198" height="30" rx="8" fill="none" stroke="#64748b" stroke-dasharray="4 4"/>
+    <text x="847" y="390" text-anchor="middle" font-size="12" fill="#94a3b8">gaps fall back to moto</text>
+    <path d="M690 390 C712 390 708 286 724 286" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+    <!-- state -->
+    <rect x="1000" y="160" width="146" height="112" rx="16" fill="#111c33" stroke="#334155"/>
+    <text x="1073" y="192" text-anchor="middle" font-size="16" font-weight="700" fill="#f8fafc">State stores</text>
+    <text x="1073" y="218" text-anchor="middle" font-size="13" fill="#94a3b8">in memory,</text>
+    <text x="1073" y="236" text-anchor="middle" font-size="13" fill="#94a3b8">per account</text>
+    <text x="1073" y="254" text-anchor="middle" font-size="13" fill="#94a3b8">and region</text>
+    <rect x="1000" y="290" width="146" height="122" rx="16" fill="#1f1a0e" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="1073" y="322" text-anchor="middle" font-size="16" font-weight="700" fill="#fde68a">Persistence</text>
+    <text x="1073" y="348" text-anchor="middle" font-size="12" fill="#fbbf24" font-family="Cascadia Code, Consolas, Menlo, monospace">PERSISTENCE=1</text>
+    <text x="1073" y="374" text-anchor="middle" font-size="12" fill="#d6c79a">volume at</text>
+    <text x="1073" y="394" text-anchor="middle" font-size="11" fill="#d6c79a" font-family="Cascadia Code, Consolas, Menlo, monospace">/var/lib/localstack</text>
+    <path d="M962 216 H994" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+    <path d="M1073 272 V284" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#arrA)"/>
+
+    <!-- bottom row inside runtime -->
+    <rect x="290" y="440" width="400" height="56" rx="14" fill="#111c33" stroke="#334155"/>
+    <text x="310" y="465" font-size="15" font-weight="700" fill="#e2e8f0">DNS server</text>
+    <text x="310" y="485" font-size="13" fill="#94a3b8" font-family="Cascadia Code, Consolas, Menlo, monospace">*.localhost.localstack.cloud</text>
+    <rect x="730" y="440" width="416" height="56" rx="14" fill="#111c33" stroke="#334155"/>
+    <text x="750" y="465" font-size="15" font-weight="700" fill="#e2e8f0">Docker socket</text>
+    <text x="750" y="485" font-size="13" fill="#94a3b8">runs Lambda functions in their own containers</text>
+
+    <!-- footer -->
+    <text x="40" y="560" font-size="14" fill="#64748b">Providers are plugins in</text>
+    <text x="200" y="560" font-size="14" fill="#94a3b8" font-family="Cascadia Code, Consolas, Menlo, monospace">localstack-core/localstack/services/</text>
+    <text x="40" y="582" font-size="14" fill="#64748b">Request/response shapes are generated from the official AWS service specs (botocore).</text>
+  </g>
+</svg>

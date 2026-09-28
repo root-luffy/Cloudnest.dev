@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="The 35 AWS service APIs emulated by Cloudnest, grouped by category">
+  <rect width="1200" height="540" rx="24" fill="#0b1224"/>
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+    <text x="40" y="56" font-size="26" font-weight="700" fill="#f8fafc">35 AWS APIs, one endpoint</text>
+    <text x="40" y="84" font-size="16" fill="#94a3b8">Every service registered in localstack-core/localstack/services/providers.py</text>
+    <rect x="40" y="112" width="176" height="396" rx="16" fill="#0f1a2e" stroke="#2dd4bf" stroke-opacity="0.35"/>
+    <circle cx="60" cy="140" r="6" fill="#2dd4bf"/>
+    <text x="74" y="146" font-size="15" font-weight="700" fill="#f1f5f9">Compute</text>
+    <text x="202" y="146" font-size="13" text-anchor="end" fill="#2dd4bf">5</text>
+    <rect x="52" y="166" width="152" height="34" rx="9" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="128.0" y="188" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Lambda</text>
+    <rect x="52" y="208" width="152" height="34" rx="9" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="128.0" y="230" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">EC2</text>
+    <rect x="52" y="250" width="152" height="34" rx="9" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="128.0" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Step Functions</text>
+    <rect x="52" y="292" width="152" height="34" rx="9" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="128.0" y="314" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">SWF</text>
+    <rect x="52" y="334" width="152" height="34" rx="9" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="128.0" y="356" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">API Gateway</text>
+    <rect x="228" y="112" width="176" height="396" rx="16" fill="#0f1a2e" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <circle cx="248" cy="140" r="6" fill="#60a5fa"/>
+    <text x="262" y="146" font-size="15" font-weight="700" fill="#f1f5f9">Storage &amp; data</text>
+    <text x="390" y="146" font-size="13" text-anchor="end" fill="#60a5fa">7</text>
+    <rect x="240" y="166" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="188" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">S3</text>
+    <rect x="240" y="208" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="230" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">S3 Control</text>
+    <rect x="240" y="250" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">DynamoDB</text>
+    <rect x="240" y="292" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="314" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">DynamoDB Streams</text>
+    <rect x="240" y="334" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="356" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Redshift</text>
+    <rect x="240" y="376" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="398" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">OpenSearch</text>
+    <rect x="240" y="418" width="152" height="34" rx="9" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="316.0" y="440" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Elasticsearch</text>
+    <rect x="416" y="112" width="176" height="396" rx="16" fill="#0f1a2e" stroke="#c084fc" stroke-opacity="0.35"/>
+    <circle cx="436" cy="140" r="6" fill="#c084fc"/>
+    <text x="450" y="146" font-size="15" font-weight="700" fill="#f1f5f9">Messaging</text>
+    <text x="578" y="146" font-size="13" text-anchor="end" fill="#c084fc">7</text>
+    <rect x="428" y="166" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="188" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">SQS</text>
+    <rect x="428" y="208" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="230" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">SNS</text>
+    <rect x="428" y="250" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">EventBridge</text>
+    <rect x="428" y="292" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="314" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Scheduler</text>
+    <rect x="428" y="334" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="356" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Kinesis</text>
+    <rect x="428" y="376" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="398" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Data Firehose</text>
+    <rect x="428" y="418" width="152" height="34" rx="9" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="504.0" y="440" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">SES</text>
+    <rect x="604" y="112" width="176" height="396" rx="16" fill="#0f1a2e" stroke="#f87171" stroke-opacity="0.35"/>
+    <circle cx="624" cy="140" r="6" fill="#f87171"/>
+    <text x="638" y="146" font-size="15" font-weight="700" fill="#f1f5f9">Security</text>
+    <text x="766" y="146" font-size="13" text-anchor="end" fill="#f87171">5</text>
+    <rect x="616" y="166" width="152" height="34" rx="9" fill="#f87171" fill-opacity="0.12" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="692.0" y="188" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">IAM</text>
+    <rect x="616" y="208" width="152" height="34" rx="9" fill="#f87171" fill-opacity="0.12" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="692.0" y="230" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">STS</text>
+    <rect x="616" y="250" width="152" height="34" rx="9" fill="#f87171" fill-opacity="0.12" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="692.0" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">KMS</text>
+    <rect x="616" y="292" width="152" height="34" rx="9" fill="#f87171" fill-opacity="0.12" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="692.0" y="314" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Secrets Manager</text>
+    <rect x="616" y="334" width="152" height="34" rx="9" fill="#f87171" fill-opacity="0.12" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="692.0" y="356" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">ACM</text>
+    <rect x="792" y="112" width="176" height="396" rx="16" fill="#0f1a2e" stroke="#fbbf24" stroke-opacity="0.35"/>
+    <circle cx="812" cy="140" r="6" fill="#fbbf24"/>
+    <text x="826" y="146" font-size="15" font-weight="700" fill="#f1f5f9">Management</text>
+    <text x="954" y="146" font-size="13" text-anchor="end" fill="#fbbf24">8</text>
+    <rect x="804" y="166" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="188" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">CloudFormation</text>
+    <rect x="804" y="208" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="230" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">CloudWatch</text>
+    <rect x="804" y="250" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">CloudWatch Logs</text>
+    <rect x="804" y="292" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="314" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Config</text>
+    <rect x="804" y="334" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="356" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">SSM</text>
+    <rect x="804" y="376" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="398" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Resource Groups</text>
+    <rect x="804" y="418" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="440" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Tagging API</text>
+    <rect x="804" y="460" width="152" height="34" rx="9" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="880.0" y="482" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Support</text>
+    <rect x="980" y="112" width="176" height="396" rx="16" fill="#0f1a2e" stroke="#94a3b8" stroke-opacity="0.35"/>
+    <circle cx="1000" cy="140" r="6" fill="#94a3b8"/>
+    <text x="1014" y="146" font-size="15" font-weight="700" fill="#f1f5f9">Network &amp; ML</text>
+    <text x="1142" y="146" font-size="13" text-anchor="end" fill="#94a3b8">3</text>
+    <rect x="992" y="166" width="152" height="34" rx="9" fill="#94a3b8" fill-opacity="0.12" stroke="#94a3b8" stroke-opacity="0.5"/>
+    <text x="1068.0" y="188" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Route 53</text>
+    <rect x="992" y="208" width="152" height="34" rx="9" fill="#94a3b8" fill-opacity="0.12" stroke="#94a3b8" stroke-opacity="0.5"/>
+    <text x="1068.0" y="230" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Route 53 Resolver</text>
+    <rect x="992" y="250" width="152" height="34" rx="9" fill="#94a3b8" fill-opacity="0.12" stroke="#94a3b8" stroke-opacity="0.5"/>
+    <text x="1068.0" y="272" font-size="14" font-weight="600" text-anchor="middle" fill="#e2e8f0">Transcribe</text>
+  </g>
+</svg>
